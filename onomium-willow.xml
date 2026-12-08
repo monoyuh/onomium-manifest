@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- OnomiumROM - Pure AOSP 11 base, willow/ginkgo (trinket/sm6125) -->
+  <!-- Device/vendor/kernel from ArrowOS-Devices arrow-11.0 (AOSP 11 bringup), no LOS product/GApps. -->
+
+  <remote name="github" fetch="https://github.com/" />
+  <remote name="onomium" fetch="ssh://git@github.com/monoyuh/" revision="main" />
+
+  <!-- Device -->
+  <project path="device/xiaomi/ginkgo" name="ArrowOS-Devices/android_device_xiaomi_ginkgo" remote="github" revision="arrow-11.0" />
+  <project path="device/xiaomi/trinket-common" name="ArrowOS-Devices/android_device_xiaomi_trinket-common" remote="github" revision="arrow-11.0" />
+
+  <!-- Vendor blobs (proprietary) -->
+  <project path="vendor/xiaomi/ginkgo" name="ArrowOS-Devices/android_vendor_xiaomi_ginkgo" remote="github" revision="arrow-11.0" />
+  <project path="vendor/xiaomi/trinket-common" name="ArrowOS-Devices/android_vendor_xiaomi_trinket-common" remote="github" revision="arrow-11.0" />
+  <!-- Kernel: Arrow arrow-11.0 for now (sync-unblocked). Swap to OnomiumNEXT after repo push. -->
+  <project path="kernel/xiaomi/ginkgo" name="ArrowOS-Devices/android_kernel_xiaomi_ginkgo" remote="github" revision="arrow-11.0" />
+
+  <!-- OnomiumROM vendor/product layer -->
+  <project path="vendor/onomium" name="OnomiumROM" remote="onomium" revision="main" />
+
+  <!-- Remove upstream AOSP bloat we don't want -->
+  <remove-project name="platform/packages/apps/Calendar" />
+  <remove-project name="platform/packages/apps/Camera2" />
+  <remove-project name="platform/packages/apps/Contacts" />
+  <remove-project name="platform/packages/apps/DeskClock" />
+  <remove-project name="platform/packages/apps/Dialer" />
+  <remove-project name="platform/packages/apps/DocumentsUI" />
+  <remove-project name="platform/packages/apps/Gallery2" />
+  <remove-project name="platform/packages/apps/Messaging" />
+  <remove-project name="platform/packages/apps/Music" />
+  <remove-project name="platform/packages/apps/QuickSearchBox" />
+  <remove-project name="platform/packages/apps/SettingsIntelligence" />
+  <remove-project name="platform/packages/apps/ThemePicker" />
+  <remove-project name="platform/packages/apps/WallpaperPicker2" />
+  <remove-project name="platform/packages/inputmethods/LatinIME" />
+  <remove-project name="platform/packages/screensavers/Basic" />
+  <remove-project name="platform/packages/screensavers/PhotoTable" />
+</manifest>

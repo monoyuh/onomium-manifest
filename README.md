@@ -1,18 +1,20 @@
-# Manifest
+# onomium-manifest
 
-OnomiumROM targets AOSP 11 (`android-11.0.0_r48`) for `willow` (Redmi Note 8T), with `ginkgo` compatibility where possible.
+Repo manifests for [OnomiumROM](https://github.com/monoyuh/OnomiumROM).
 
-## Strategy
-- Base: AOSP platform manifest (no GApps, no proprietary Google services).
-- Device stack: bring in Xiaomi willow/ginkgo device, vendor, and OnomiumNEXT kernel trees via local manifest.
-- Product: `vendor/onomium` provides minimal product, overlays, and profile hooks.
+| File | Target | Notes |
+|------|--------|-------|
+| `ginkgo.xml` | Redmi Note 8T (`ginkgo`) | Local manifest for LineageOS 18.1. Current. |
+| `onomium-willow.xml` | Redmi Note 8 (`willow`) | Legacy bootstrap manifest. |
 
-## Bootstrap
-```bash
-repo init -u https://android.googlesource.com/platform/manifest -b android-11.0.0_r48 --depth=1
+## Use (ginkgo)
+```sh
+repo init -u https://github.com/LineageOS/android -b lineage-18.1
 mkdir -p .repo/local_manifests
-cp manifest/onomium-willow.xml .repo/local_manifests/
-repo sync -c --no-clone-bundle --no-tags -j$(nproc)
+cp ginkgo.xml .repo/local_manifests/
+repo sync -j8 --force-sync
 ```
 
-Device/vendor/kernel repos must be provided (private or forks). See `manifest/onomium-willow.xml` placeholders.
+`ginkgo.xml` pulls the device trees, vendor makefiles, `OnomiumNEXT` kernel, and `onomium-vendor`
+overlays. Blobs are extracted separately with the device-tree `extract-files.sh`
+(see `android_vendor_xiaomi`).

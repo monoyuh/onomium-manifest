@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OnomiumROM local manifest — ginkgo (Redmi Note 8T), LineageOS 18.1
+     Usage:
+       repo init -u https://github.com/LineageOS/android -b lineage-18.1
+       mkdir -p .repo/local_manifests && cp ginkgo.xml .repo/local_manifests/
+       repo sync -j8 --force-sync
+     Note: OnomiumNEXT is a PRIVATE repo; 'repo sync' must use git credentials that can read it.
+-->
+<manifest>
+  <remote name="onomium" fetch="https://github.com/monoyuh" revision="main" />
+
+  <!-- Device trees -->
+  <project name="android_device_xiaomi_ginkgo"        path="device/xiaomi/ginkgo"        remote="onomium" />
+  <project name="android_device_xiaomi_sm6125-common" path="device/xiaomi/sm6125-common" remote="onomium" />
+
+  <!-- Vendor makefiles (blobs are extracted at build time) -->
+  <project name="android_vendor_xiaomi"               path="vendor/xiaomi"               remote="onomium" />
+
+  <!-- Kernel: OnomiumNEXT -->
+  <project name="OnomiumNEXT"                         path="kernel/xiaomi/sm6125"        remote="onomium" revision="main" />
+
+  <!-- Onomium product overlays (config/init/overlay/profiles) -->
+  <project name="onomium-vendor"                      path="vendor/onomium"              remote="onomium" />
+
+  <!-- If 'repo sync' reports missing dependency projects, add them here. -->
+</manifest>
